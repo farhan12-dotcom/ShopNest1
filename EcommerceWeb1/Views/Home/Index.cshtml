@@ -1,0 +1,236 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    /* HERO SECTION */
+    .hero-section {
+        background: linear-gradient(135deg, #f57224 0%, #ff9a5c 100%);
+        color: white;
+        padding: 80px 20px;
+        border-radius: 16px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+        .hero-section h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .hero-section .btn-shop {
+            background: white;
+            color: #f57224;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+            .hero-section .btn-shop:hover {
+                transform: scale(1.05);
+                color: #e06010;
+            }
+
+    /* CATEGORIES */
+    .category-card {
+        border-radius: 12px;
+        padding: 24px 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        text-decoration: none;
+        display: block;
+        color: #333;
+    }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            color: #333;
+        }
+
+        .category-card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .category-card .name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+    .cat-shoes {
+        background: #fff3e0;
+    }
+
+    .cat-beauty {
+        background: #fce4ec;
+    }
+
+    .cat-phones {
+        background: #e3f2fd;
+    }
+
+    .cat-clothing {
+        background: #e8f5e9;
+    }
+
+    .cat-grocery {
+        background: #f3e5f5;
+    }
+
+    /* FEATURES */
+    .feature-box {
+        text-align: center;
+        padding: 20px;
+    }
+
+        .feature-box .icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .feature-box h6 {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .feature-box p {
+            font-size: 13px;
+            color: #888;
+            margin: 0;
+        }
+
+    .section-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .banner-strip {
+        background: #fff3e0;
+        border-radius: 12px;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+        .banner-strip h4 {
+            font-weight: 700;
+            color: #f57224;
+            margin: 0;
+        }
+
+        .banner-strip p {
+            color: #666;
+            margin: 0;
+        }
+</style>
+
+<!-- HERO -->
+<div class="hero-section">
+    <h1>Welcome to ShopNest 🛍️</h1>
+    <p>Discover amazing products at unbeatable prices.<br />Fast delivery. Easy returns. Trusted sellers.</p>
+    <a href="/Products" class="btn-shop">Shop Now →</a>
+</div>
+
+<!-- FEATURES -->
+<div class="row mb-5">
+    <div class="col-6 col-md-3">
+        <div class="feature-box">
+            <div class="icon">🚚</div>
+            <h6>Fast Delivery</h6>
+            <p>Delivered to your door</p>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="feature-box">
+            <div class="icon">🔒</div>
+            <h6>Secure Payment</h6>
+            <p>100% safe & secure</p>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="feature-box">
+            <div class="icon">↩️</div>
+            <h6>Easy Returns</h6>
+            <p>7 day return policy</p>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="feature-box">
+            <div class="icon">🎧</div>
+            <h6>24/7 Support</h6>
+            <p>Always here to help</p>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="mb-5">
+    <div class="section-title">🗂️ Shop by Category</div>
+    <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg">
+            <a href="/Products" class="category-card cat-shoes">
+                <div class="icon">👟</div>
+                <div class="name">Shoes</div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <a href="/Products" class="category-card cat-beauty">
+                <div class="icon">💄</div>
+                <div class="name">Beauty</div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <a href="/Products" class="category-card cat-phones">
+                <div class="icon">📱</div>
+                <div class="name">Mobiles</div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <a href="/Products" class="category-card cat-clothing">
+                <div class="icon">👕</div>
+                <div class="name">Clothing</div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <a href="/Products" class="category-card cat-grocery">
+                <div class="icon">🛒</div>
+                <div class="name">Grocery</div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- PROMO BANNER -->
+<div class="banner-strip mb-5">
+    <div>
+        <h4>🔥 Special Offer!</h4>
+        <p>Get the best deals on all products today only!</p>
+    </div>
+    <a href="/Products" class="btn btn-warning fw-bold px-4">
+        Grab Deal →
+    </a>
+</div>
+
+<!-- CTA -->
+<div class="text-center mb-5">
+    <h4 class="fw-bold mb-3">Ready to start shopping?</h4>
+    <a href="/Products" class="btn btn-warning btn-lg px-5 me-2">Browse Products</a>
+    <a href="/Cart" class="btn btn-outline-secondary btn-lg px-5">View Cart 🛒</a>
+</div>

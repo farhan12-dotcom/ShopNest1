@@ -1,0 +1,105 @@
+﻿@model IEnumerable<EcommerceWeb1.Models.Product>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold">🛍️ Products</h4>
+        <div>
+            <a href="/Products/Create" class="btn btn-primary me-2">+ Add Product</a>
+            <a href="/Cart" class="btn btn-outline-warning">🛒 Cart</a>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <form method="get" action="/Products" class="bg-light p-3 rounded mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-4">
+                <label class="form-label fw-semibold mb-1">🔍 Search</label>
+                <input type="text" name="search" value="@ViewBag.Search"
+                       placeholder="Search products..." class="form-control" />
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label fw-semibold mb-1">Min Price</label>
+                <input type="number" name="minPrice" value="@ViewBag.MinPrice"
+                       placeholder="Rs. 0" class="form-control" min="0" />
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label fw-semibold mb-1">Max Price</label>
+                <input type="number" name="maxPrice" value="@ViewBag.MaxPrice"
+                       placeholder="Rs. 99999" class="form-control" min="0" />
+            </div>
+            <div class="col-12 col-md-2">
+                <label class="form-label fw-semibold mb-1">Sort By</label>
+                <select name="sort" class="form-select">
+                    <option value="">Default</option>
+                    <option value="price_asc" selected="@(ViewBag.Sort == "price_asc" ? "selected" : null)">Price: Low to High</option>
+                    <option value="price_desc" selected="@(ViewBag.Sort == "price_desc" ? "selected" : null)">Price: High to Low</option>
+                    <option value="name_asc" selected="@(ViewBag.Sort == "name_asc" ? "selected" : null)">Name: A to Z</option>
+                    <option value="rating" selected="@(ViewBag.Sort == "rating" ? "selected" : null)">Top Rated</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-warning w-100">Apply</button>
+                <a href="/Products" class="btn btn-outline-secondary w-100">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
+            @foreach (var item in Model)
+            {
+                var avg = item.Reviews.Any() ? item.Reviews.Average(r => r.Rating) : 0;
+                var count = item.Reviews.Count;
+
+                <div class="col">
+                    <div class="card h-100 border shadow-sm">
+                        <a href="/Products/Detail/@item.Id">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" class="card-img-top"
+                                     style="height:200px;object-fit:cover;" />
+                            }
+                        </a>
+                        <div class="card-body p-2">
+                            <a href="/Products/Detail/@item.Id" class="text-decoration-none text-dark">
+                                <div class="fw-semibold text-truncate">@item.Name</div>
+                            </a>
+
+                            <!-- STARS -->
+                            <div>
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <span style="color: @(i <= Math.Round(avg) ? "#ffc107" : "#ddd"); font-size:14px;">★</span>
+                                }
+                                <small class="text-muted">(@count)</small>
+                            </div>
+
+                            <div class="text-warning fw-bold">Rs. @item.Price.ToString("N0")</div>
+                            @if (item.Stock > 0)
+                            {
+                                <small class="text-success">✔ In Stock</small>
+                            }
+                            else
+                            {
+                                <small class="text-danger">✘ Out of Stock</small>
+                            }
+                            <a href="/Cart/Add?productId=@item.Id"
+                               class="btn btn-warning btn-sm w-100 mt-2">
+                                Add to Cart 🛒
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center mt-5">
+            <div style="font-size:48px;">🔍</div>
+            <h5 class="text-muted mt-2">No products found</h5>
+            <a href="/Products" class="btn btn-warning mt-2">Show All Products</a>
+        </div>
+    }
+</div>
